@@ -5,10 +5,11 @@ import org.springframework.context.annotation.Configuration;
 
 @Configuration
 public class CafeConfig {
+
 	@Bean
 	public CoffeeMachine coffeeMachine() {
 		String coffeeMachine = System.getenv("COFFEE_MACHINE");
-		if ("ESPESSO".equals(coffeeMachine)) {
+		if ("ESPRESSO".equals(coffeeMachine)) {
 			return new EspressoMachine();
 		}
 		return new DripCoffeeMachine();

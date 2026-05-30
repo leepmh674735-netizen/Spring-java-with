@@ -5,15 +5,16 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
 public class DemoApplication {
-	
+
 	public static void main(String[] args) {
 		var context = SpringApplication.run(DemoApplication.class, args);
-		var batista = context.getBean(Barista.class);
+		
+		var barista = context.getBean(Barista.class);
 		barista.makeCoffees();
-		System.out.print("beans count = " + context.getBeanDefinitionCount());
+		
+		System.out.println("beans count = " + context.getBeanDefinitionCount());
 		
 		for (String beanName : context.getBeanDefinitionNames()) {
 			System.out.println("bean " + beanName);
 		}
 	}
-}
